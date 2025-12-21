@@ -124,10 +124,6 @@
         }
 
         .logo-text {
-            display: none;
-        }
-
-        .logo-image.hidden + .logo-text {
             display: flex;
             flex-direction: column;
         }
@@ -729,9 +725,9 @@
                     src="assets/images/logo.png" 
                     alt="Total Shift Marketing" 
                     class="logo-image"
-                    onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/yourusername/totalshift/main/assets/images/logo.png'; if(this.complete && this.naturalWidth === 0) { this.classList.add('hidden'); }"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
-                <div class="logo-text">
+                <div class="logo-text" style="display: none;">
                     <div class="logo-line1">TOTAL</div>
                     <div class="logo-line2">SHIFT</div>
                     <div class="logo-bottom-wrapper">
