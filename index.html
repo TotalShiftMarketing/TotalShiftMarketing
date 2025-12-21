@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Total Shift Marketing | Marketing That Works</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
         
         * {
             margin: 0;
@@ -46,6 +48,11 @@
             position: absolute;
             filter: blur(100px);
             opacity: 0.12;
+            animation: none;
+            transition: transform 0.3s ease;
+        }
+
+        .glow-orb.animated {
             animation: float 25s infinite ease-in-out;
         }
 
@@ -985,6 +992,31 @@
     </footer>
 
     <script>
+        // Lazy load animations after page loads and user interacts
+        let animationsStarted = false;
+        
+        function startAnimations() {
+            if (animationsStarted) return;
+            animationsStarted = true;
+            
+            document.querySelectorAll('.glow-orb').forEach(orb => {
+                orb.classList.add('animated');
+            });
+        }
+
+        // Start animations after page fully loads
+        window.addEventListener('load', () => {
+            // Wait 500ms after load for better initial paint
+            setTimeout(() => {
+                startAnimations();
+            }, 500);
+        });
+
+        // Also start on first user interaction (fallback)
+        ['mousedown', 'touchstart', 'scroll', 'keydown'].forEach(event => {
+            document.addEventListener(event, startAnimations, { once: true });
+        });
+
         const currentYear = new Date().getFullYear();
         document.getElementById('copyright').textContent = currentYear > 2024 ? `© 2024-${currentYear} Total Shift Marketing. All rights reserved.` : `© 2024 Total Shift Marketing. All rights reserved.`;
 
