@@ -117,6 +117,21 @@
             line-height: 1;
         }
 
+        .logo-image {
+            max-height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            display: none;
+        }
+
+        .logo-image.hidden + .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
         .logo-line1 {
             font-size: 1.1rem;
             font-weight: 800;
@@ -668,6 +683,35 @@
             .cta-section { padding: 3rem 2rem; }
             .cta-section h2 { font-size: 2rem; }
             .rotating-text { min-width: 250px; }
+            .logo-line1, .logo-line2 { font-size: 0.95rem; }
+            .logo-bottom { font-size: 0.75rem; }
+            .nav-container { padding: 1rem 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1rem; }
+            .hero { padding: 6rem 1rem 4rem; }
+            section { padding: 4rem 1rem; }
+            .btn-large { padding: 0.9rem 2rem; font-size: 1rem; }
+            .cta-btn { padding: 0.6rem 1.3rem; font-size: 0.85rem; }
+            .services-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .glass-card { padding: 2rem 1.5rem; }
+            .stat-card { padding: 1.5rem; }
+            .footer-content { gap: 2rem; }
+            .rotating-text { min-width: 200px; font-size: 0.9em; }
+        }
+
+        @media (min-width: 1920px) {
+            .nav-container, section { max-width: 1600px; }
+            .hero h1 { font-size: 5rem; }
+            .section-header h2 { font-size: 3.5rem; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 3.5rem; }
         }
     </style>
 </head>
@@ -681,23 +725,31 @@
     <nav>
         <div class="nav-container">
             <div class="logo">
-                <div class="logo-line1">TOTAL</div>
-                <div class="logo-line2">SHIFT</div>
-                <div class="logo-bottom-wrapper">
-                    <div class="logo-bottom">MARKETING</div>
-                    <svg class="logo-swoosh" viewBox="0 0 200 25" preserveAspectRatio="none">
-                        <defs>
-                            <linearGradient id="swooshGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
-                                <stop offset="25%" style="stop-color:#3b82f6;stop-opacity:1" />
-                                <stop offset="50%" style="stop-color:#0ea5e9;stop-opacity:1" />
-                                <stop offset="70%" style="stop-color:#06b6d4;stop-opacity:1" />
-                                <stop offset="85%" style="stop-color:#3b82f6;stop-opacity:0.6" />
-                                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
-                            </linearGradient>
-                        </defs>
-                        <path d="M 0,12 Q 50,8 100,13 T 200,11" stroke="url(#swooshGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    </svg>
+                <img 
+                    src="assets/images/logo.png" 
+                    alt="Total Shift Marketing" 
+                    class="logo-image"
+                    onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/yourusername/totalshift/main/assets/images/logo.png'; if(this.complete && this.naturalWidth === 0) { this.classList.add('hidden'); }"
+                />
+                <div class="logo-text">
+                    <div class="logo-line1">TOTAL</div>
+                    <div class="logo-line2">SHIFT</div>
+                    <div class="logo-bottom-wrapper">
+                        <div class="logo-bottom">MARKETING</div>
+                        <svg class="logo-swoosh" viewBox="0 0 200 25" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="swooshGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+                                    <stop offset="25%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#0ea5e9;stop-opacity:1" />
+                                    <stop offset="70%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                    <stop offset="85%" style="stop-color:#3b82f6;stop-opacity:0.6" />
+                                    <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M 0,12 Q 50,8 100,13 T 200,11" stroke="url(#swooshGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
             <ul class="nav-links">
@@ -825,18 +877,18 @@
     <section id="why-us">
         <div class="section-header">
             <h2>Why Total Shift?</h2>
-            <p>You won't get results without doing something different.</p>
+            <p>...because you have to do something different to get different results!</p>
         </div>
         <div class="features-grid">
             <div class="feature-box">
                 <div class="feature-icon">🧠</div>
                 <h3>Brains Over Brawn</h3>
-                <p>Years of refinement. The best talent. Smart strategies that work.</p>
+                <p>Years of refinement.<br>The best talent. Smart strategies that work.</p>
             </div>
             <div class="feature-box">
                 <div class="feature-icon">⚡</div>
                 <h3>Speed Matters</h3>
-                <p>Fast execution. No endless meetings. Just decisive action.</p>
+                <p>Fast execution. No endless meetings.<br>Just decisive action.</p>
             </div>
             <div class="feature-box">
                 <div class="feature-icon">🎯</div>
@@ -851,12 +903,12 @@
             <div class="feature-box">
                 <div class="feature-icon">🤝</div>
                 <h3>Easy to Work With</h3>
-                <p>Simple. Transparent. No jargon. You always know what's happening.</p>
+                <p>Simple. Transparent. No jargon.<br>You always know what's happening.</p>
             </div>
             <div class="feature-box">
                 <div class="feature-icon">📈</div>
                 <h3>Proven Track Record</h3>
-                <p>50+ years combined experience. We know what works.</p>
+                <p>50+ years combined experience.<br>We know what works.</p>
             </div>
         </div>
     </section>
@@ -872,12 +924,12 @@
             <div class="step">
                 <div class="step-number">1</div>
                 <h3>Discovery</h3>
-                <p>20-minute call.<br>Understand your goals, challenges, and success metrics.</p>
+                <p>20-minute call.<br>Understand your goals, challenges, what success means to you.</p>
             </div>
             <div class="step">
                 <div class="step-number">2</div>
                 <h3>Strategy</h3>
-                <p>Audit your situation.<br>Create a custom strategy focused on high-impact wins.</p>
+                <p>Audit your situation.<br>Lay out a strategy focusing on high-impact wins.</p>
             </div>
             <div class="step">
                 <div class="step-number">3</div>
@@ -887,7 +939,7 @@
             <div class="step">
                 <div class="step-number">4</div>
                 <h3>Scale</h3>
-                <p>Monitor, test, improve.<br>Scale what works to maximize growth.</p>
+                <p>Monitor, test, improve.<br>Repeatedly do what works.</p>
             </div>
         </div>
     </section>
@@ -896,9 +948,11 @@
 
     <section id="contact">
         <div class="cta-section">
-            <h2>Ready to Shift?</h2>
-            <p>Stop settling for mediocre marketing. Build something that moves the needle.</p>
-            <a href="mailto:start@totalshiftmarketing.com" class="btn-large btn-primary">Get in Touch →</a>
+            <h2>Get Ready to Shift</h2>
+            <div style="max-width: 600px; margin: 2rem auto; padding: 0 1rem;">
+                <iframe style="border:none;width:100%;min-height:500px;" id="total-shift-marketing-0q4756" src="https://opnform.com/forms/total-shift-marketing-0q4756"></iframe>
+                <script type="text/javascript" onload="initEmbed('total-shift-marketing-0q4756', { autoResize: true })" src="https://opnform.com/widgets/iframe.min.js"></script>
+            </div>
         </div>
     </section>
 
@@ -925,9 +979,8 @@
                 <a href="#contact">Get Started</a>
             </div>
             <div class="footer-section">
-                <h3>Contact</h3>
+                <h3>Location</h3>
                 <p>Billings, MT</p>
-                <a href="mailto:start@totalshiftmarketing.com">start@totalshiftmarketing.com</a>
             </div>
         </div>
         <div class="footer-bottom">
